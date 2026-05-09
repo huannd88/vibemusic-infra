@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vibemusic-postgres
+    environment:
+      POSTGRES_USER: vibemusic
+      POSTGRES_PASSWORD: vibemusic_dev_2026
+      POSTGRES_DB: vibemusic
+    ports:
+      - "5432:5432"
+    volumes:
+      - vibemusic_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vibemusic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: vibemusic-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - vibemusic_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vibemusic_postgres_data:
+  vibemusic_redis_data:
